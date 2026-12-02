@@ -1166,3 +1166,312 @@ img {
 .gallery-card:hover img {
   transform: scale(1.04);
 }
+
+
+
+
+/* MOBILE NAVIGATION */
+.mobile-menu-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #d4af37;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    position: relative;
+    padding: 15px 20px;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .navbar .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #080808;
+    padding: 20px;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 1000;
+    border-top: 1px solid #d4af37;
+  }
+
+  .navbar .nav-links.active {
+    display: flex;
+  }
+
+  .navbar .nav-btn {
+    display: none;
+  }
+}
+
+
+
+/* MOBILE HERO RESPONSIVE */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 85vh;
+    padding: 100px 20px 60px;
+    text-align: center;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 10vw, 52px);
+    line-height: 1.15;
+  }
+
+  .hero p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .hero .primary-btn {
+    margin: 20px auto 0;
+  }
+}
+
+
+/* RESPONSIVE SERVICES SECTION */
+@media (max-width: 768px) {
+  .services {
+    padding: 60px 18px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .service-card {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .service-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+  }
+
+  .services h2 {
+    font-size: 30px;
+    text-align: center;
+  }
+}
+
+
+
+/* RESPONSIVE GALLERY */
+@media (max-width: 768px) {
+  .gallery {
+    padding: 60px 15px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gallery-grid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  .gallery h2 {
+    font-size: 30px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* MOBILE BOOKING FORM */
+@media (max-width: 768px) {
+  .booking-section {
+    padding: 55px 15px;
+  }
+
+  .booking-form {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 15px;
+    box-sizing: border-box;
+  }
+
+  .booking-form .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .booking-form input,
+  .booking-form select,
+  .booking-form textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    font-size: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .booking-form button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+
+/* BACK TO TOP BUTTON */
+.back-to-top {
+  position: fixed;
+  right: 25px;
+  bottom: 100px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d4af37;
+  color: #080808;
+  border-radius: 50%;
+  z-index: 999;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-5px);
+}
+
+@media (max-width: 768px) {
+  .back-to-top {
+    right: 15px;
+    bottom: 85px;
+  }
+}
+
+
+
+/* SMOOTH SCROLLING */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+/* BETTER BUTTON INTERACTIONS */
+button,
+.primary-btn,
+.nav-btn,
+.instagram-btn {
+  transition: all 0.3s ease;
+}
+
+button:active,
+.primary-btn:active,
+.nav-btn:active,
+.instagram-btn:active {
+  transform: scale(0.97);
+}
+
+/* ACCESSIBILITY */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 4px;
+}
+
+
+/* FLOATING INSTAGRAM BUTTON */
+.instagram-float {
+  position: fixed;
+  right: 22px;
+  bottom: 170px;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #E1306C;
+  color: white;
+  text-decoration: none;
+  z-index: 10001;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.instagram-float:hover {
+  transform: scale(1.1);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .instagram-float {
+    right: 15px;
+    bottom: 155px;
+  }
+}
+
+/* SAI STUDIO LOADING ANIMATION */
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: #10100f;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.6s ease;
+}
+
+.loader-screen h2 {
+  color: #c9a96e;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  letter-spacing: 5px;
+}
+
+.loader-ring {
+  width: 45px;
+  height: 45px;
+  border: 3px solid #333;
+  border-top-color: #c9a96e;
+  border-radius: 50%;
+  animation: studioSpin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes studioSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

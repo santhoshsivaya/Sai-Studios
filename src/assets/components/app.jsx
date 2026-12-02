@@ -1,9 +1,10 @@
-
+import Navbar from "./navbar.jsx";
 import { useState, useEffect } from "react";
 
 import {
   Camera,
   ArrowRight,
+  ArrowUp,
   Play,
   MapPin,
   Phone,
@@ -74,6 +75,16 @@ function App() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [isSlideshow, setIsSlideshow] = useState(false);
 
+  const [isLoading, setIsLoading] = useState(true);
+
+useEffect(() => {
+  const timer = setTimeout(() => {
+    setIsLoading(false);
+  }, 1800);
+
+  return () => clearTimeout(timer);
+}, []);
+
 
   // CLOSE LIGHTBOX WITH ESCAPE KEY
   useEffect(() => {
@@ -136,6 +147,7 @@ function App() {
   
 
 function handleBooking(event) {
+  console.log("BOOKING FUNCTION STARTED");
   event.preventDefault();
 
   const form = event.currentTarget;
@@ -149,7 +161,8 @@ function handleBooking(event) {
   const location = data.get("location")?.trim();
   const message = data.get("message")?.trim();
 
-  const whatsappDigits = WHATSAPP_NUMBER.replace(/\D/g, "");
+const whatsappDigits = "919791281222";
+  console.log("WhatsApp digits:", whatsappDigits);
 
   if (whatsappDigits.length < 10 || whatsappDigits.length > 15) {
     alert("Please check the WhatsApp number.");
@@ -189,7 +202,8 @@ Please share your availability and pricing.
   const whatsappURL =
     `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(bookingMessage)}`;
 
-  window.open(whatsappURL, "_blank");
+  alert("Your booking enquiry is ready! WhatsApp will open now.");
+window.open(whatsappURL, "_blank");
 }
 
 
@@ -199,27 +213,16 @@ Please share your availability and pricing.
   return (
     <div className="website">
 
+      {isLoading && (
+  <div className="loader-screen">
+    <div className="loader-ring"></div>
+    <h2>SAI STUDIO</h2>
+    <p>Capturing Beautiful Moments</p>
+  </div>
+)}
+
       {/* NAVBAR */}
-      <nav className="navbar">
-        <a href="#home" className="logo">
-          <Camera size={27} />
-          <span>SAI STUDIO</span>
-        </a>
-
-        <div className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#services">Services</a>
-          <a href="#packages">Packages</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#testimonials">Reviews</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
-        </div>
-
-        <a href="#contact" className="nav-btn">
-          Book Now <ArrowRight size={16} />
-        </a>
-      </nav>
+      <Navbar />
 
       {/* HERO */}
       <section className="hero" id="home">
@@ -397,7 +400,7 @@ Please share your availability and pricing.
             <img
   src={item.image}
   alt={item.title}
-  loading={index < 2 ? "eager" : "lazy"}
+  loading="lazy"
   decoding="async"
   width="600"
   height="400"
@@ -674,13 +677,15 @@ Please share your availability and pricing.
     />
 
     <input
-      type="tel"
-      name="phone"
-      placeholder="Phone Number"
-      pattern="[0-9]{10}"
-      title="Enter a 10-digit mobile number"
-      required
-    />
+  type="tel"
+  name="phone"
+  placeholder="10-digit Phone Number"
+  inputMode="numeric"
+  pattern="[0-9]{10}"
+  maxLength={10}
+  title="Please enter a valid 10-digit mobile number"
+  required
+/>
   </div>
 
   <label htmlFor="booking-service">Photography Service</label>
@@ -703,13 +708,17 @@ Please share your availability and pricing.
   </select>
 
   <label htmlFor="booking-date">Preferred Event Date</label>
-  <input
-    type="date"
-    id="booking-date"
-    name="date"
-    required
-  />
-
+<input
+  type="date"
+  id="booking-date"
+  name="date"
+  min={
+    new Date(
+      Date.now() - new Date().getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 10)
+  }
+  required
+/>
   <input
     type="text"
     name="location"
@@ -812,6 +821,16 @@ Please share your availability and pricing.
         </div>
       </section>
 
+
+      {/* BACK TO TOP BUTTON */}
+<a
+  href="#home"
+  className="back-to-top"
+  aria-label="Back to top"
+>
+  <ArrowUp size={22} />
+</a>
+
       {/* FOOTER */}
       <footer className="footer">
         <a href="#home" className="logo">
@@ -825,6 +844,19 @@ Please share your availability and pricing.
 
         <p>© {new Date().getFullYear()} Sai Studio. All rights reserved.</p>
       </footer>
+
+
+
+      {/* FLOATING INSTAGRAM BUTTON */}
+<a
+  href="https://www.instagram.com/sai_studios_utg/"
+  className="instagram-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Follow Sai Studio on Instagram"
+>
+  <Camera size={25} />
+</a>
 
       {/* FLOATING WHATSAPP BUTTON */}
       <a
