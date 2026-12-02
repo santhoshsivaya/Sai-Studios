@@ -661,89 +661,75 @@ Please share your availability and pricing.
             Send us your details and let's make it memorable.
           </p>
 
-          <form className="booking-form" onSubmit={handleBooking}>
-            <div className="form-row">
-              <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                required
-              />
+        
 
-              <input
-                type="tel"
-                name="phone"
-                placeholder="Phone Number"
-                pattern="[0-9]{10}"
-                title="Enter a 10-digit mobile number"
-                required
-              />
-            </div>
+          
+<form className="booking-form" onSubmit={handleBooking}>
+  <div className="form-row">
+    <input
+      type="text"
+      name="name"
+      placeholder="Your Name"
+      required
+    />
 
-         
+    <input
+      type="tel"
+      name="phone"
+      placeholder="Phone Number"
+      pattern="[0-9]{10}"
+      title="Enter a 10-digit mobile number"
+      required
+    />
+  </div>
+
+  <label htmlFor="booking-service">Photography Service</label>
+  <select id="booking-service" name="service" required defaultValue="">
+    <option value="" disabled>Select Photography Service</option>
+    <option value="Wedding Photography">Wedding Photography</option>
+    <option value="Cinematic Films">Cinematic Films</option>
+    <option value="Pre-Wedding Shoots">Pre-Wedding Shoots</option>
+    <option value="Drone Photography">Drone Photography</option>
+    <option value="Other Events">Other Events</option>
+  </select>
+
+  <label htmlFor="booking-package">Choose Package</label>
+  <select id="booking-package" name="package" required defaultValue="">
+    <option value="" disabled>Select Your Package</option>
+    <option value="Basic Package">Basic Package</option>
+    <option value="Premium Package">Premium Package</option>
+    <option value="Luxury Package">Luxury Package</option>
+    <option value="Custom Package">Custom Package</option>
+  </select>
+
+  <label htmlFor="booking-date">Preferred Event Date</label>
+  <input
+    type="date"
+    id="booking-date"
+    name="date"
+    required
+  />
+
+  <input
+    type="text"
+    name="location"
+    placeholder="Event Location / Venue"
+    required
+  />
+
+  <textarea
+    name="message"
+    placeholder="Tell us about your event..."
+    rows="5"
+  />
+
+  <button type="submit" className="primary-btn">
+    Send Booking Enquiry <ArrowRight size={18} />
+  </button>
+</form>
 
 
-<label htmlFor="booking-service">Photography Service</label>
-<select
-  id="booking-service"
-  name="service"
-  required
-  defaultValue=""
->
-  <option value="" disabled>
-    Select Photography Service
-  </option>
-  <option value="Wedding Photography">Wedding Photography</option>
-  <option value="Cinematic Films">Cinematic Films</option>
-  <option value="Pre-Wedding Shoots">Pre-Wedding Shoots</option>
-  <option value="Drone Photography">Drone Photography</option>
-  <option value="Other Events">Other Events</option>
-</select>
 
-<label htmlFor="booking-package">Choose Package</label>
-<select
-  id="booking-package"
-  name="package"
-  required
-  defaultValue=""
->
-  <option value="" disabled>
-    Select Your Package
-  </option>
-  <option value="Basic Package">Basic Package</option>
-  <option value="Premium Package">Premium Package</option>
-  <option value="Luxury Package">Luxury Package</option>
-  <option value="Custom Package">Custom Package</option>
-</select>
-
-            <label htmlFor="booking-date">
-              Preferred Event Date
-            </label>
-
-            <input
-              type="date"
-              id="booking-date"
-              name="date"
-              required
-            />
-
-            <input
-  type="text"
-  name="location"
-  placeholder="Event Location / Venue"
-  required
-/>
-
-            <textarea
-              name="message"
-              placeholder="Tell us about your event..."
-              rows="5"
-            />
-
-            <button type="submit" className="primary-btn">
-              Send Booking Enquiry <ArrowRight size={18} />
-            </button>
-          </form>
 
           <p className="contact-note">
             Your enquiry will open directly in WhatsApp.
