@@ -357,11 +357,14 @@ Please share more details.
               }}
               style={{ cursor: "pointer" }}
             >
-              <img
-                src={item.image}
-                alt={item.title}
-                loading={index < 3 ? "eager" : "lazy"}
-              />
+             <img
+  src={item.image}
+  alt={item.title}
+  loading={index < 3 ? "eager" : "lazy"}
+  decoding="async"
+  width="600"
+  height="400"
+/>
 
               <div className="gallery-overlay">
                 <h3>{item.title}</h3>
