@@ -1,4 +1,6 @@
 
+import { useState, useEffect } from "react";
+
 import {
   Camera,
   ArrowRight,
@@ -8,11 +10,10 @@ import {
   Mail,
   Heart,
   CheckCircle2,
+  MessageCircle
 } from "lucide-react";
 
-import "./index.css";
-
-const WHATSAPP_NUMBER = "+91 7010454610"; // Replace with your 10-digit WhatsApp number, including 91
+const WHATSAPP_NUMBER = "+919791281222";
 
 const services = [
   {
@@ -41,7 +42,6 @@ const services = [
   },
 ];
 
-
 const galleryImages = [
   {
     image: "/images/wedding.png",
@@ -69,13 +69,78 @@ const galleryImages = [
   },
 ];
 
-
 function App() {
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [isSlideshow, setIsSlideshow] = useState(false);
+
+  // CLOSE LIGHTBOX WITH ESCAPE KEY
+  
+
+
+useEffect(() => {
+  function handleKeyDown(event) {
+    if (!selectedImage) return;
+
+    const currentIndex = galleryImages.findIndex(
+      (item) => item.image === selectedImage.image
+    );
+
+    if (event.key === "Escape") {
+      setIsSlideshow(false);
+      setSelectedImage(null);
+    }
+
+    if (event.key === "ArrowRight") {
+      setSelectedImage(
+        galleryImages[(currentIndex + 1) % galleryImages.length]
+      );
+    }
+
+    if (event.key === "ArrowLeft") {
+      setSelectedImage(
+        galleryImages[
+          (currentIndex - 1 + galleryImages.length) %
+          galleryImages.length
+        ]
+      );
+    }
+  }
+
+  window.addEventListener("keydown", handleKeyDown);
+
+  return () => {
+    window.removeEventListener("keydown", handleKeyDown);
+  };
+}, [selectedImage]);
+
+
+  // AUTOMATIC SLIDESHOW
+  useEffect(() => {
+    if (!isSlideshow || !selectedImage) return;
+
+    const timer = window.setTimeout(() => {
+      setSelectedImage((current) => {
+        if (!current) return null;
+
+        const index = galleryImages.findIndex(
+          (item) => item.image === current.image
+        );
+
+        return galleryImages[
+          (index + 1) % galleryImages.length
+        ];
+      });
+    }, 3000);
+
+    return () => window.clearTimeout(timer);
+  }, [isSlideshow, selectedImage]);
+
+  // WHATSAPP BOOKING FORM
   function handleBooking(event) {
     event.preventDefault();
 
-    if (WHATSAPP_NUMBER === "91XXXXXXXXXX") {
-      alert("Please add your WhatsApp number in app.jsx first.");
+    if (!WHATSAPP_NUMBER || WHATSAPP_NUMBER.length !== 12) {
+      alert("Please check the WhatsApp number in app.jsx.");
       return;
     }
 
@@ -102,7 +167,7 @@ Message: ${message || "No additional message"}
 Please share more details.
     `;
 
-    const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent(
       bookingMessage
     )}`;
 
@@ -112,6 +177,7 @@ Please share more details.
 
   return (
     <div className="website">
+
       {/* NAVBAR */}
       <nav className="navbar">
         <a href="#home" className="logo">
@@ -200,77 +266,75 @@ Please share more details.
         </div>
       </section>
 
+      {/* PHOTOGRAPHY PACKAGES */}
+      <section className="packages section-padding" id="packages">
+        <div className="section-heading">
+          <p className="eyebrow">OUR PACKAGES</p>
+          <h2>Choose Your Experience</h2>
+          <p>
+            Beautiful photography experiences designed for your special moments.
+          </p>
+        </div>
 
-{/* PHOTOGRAPHY PACKAGES */}
-<section className="packages section-padding" id="packages">
-  <div className="section-heading">
-    <p className="eyebrow">OUR PACKAGES</p>
-    <h2>Choose Your Experience</h2>
-    <p>
-      Beautiful photography experiences designed for your special moments.
-    </p>
-  </div>
+        <div className="package-grid">
+          <div className="package-card">
+            <p className="package-label">ESSENTIAL</p>
+            <h3>Basic Package</h3>
+            <p className="package-description">
+              Perfect for small celebrations and intimate events.
+            </p>
 
-  <div className="package-grid">
-    <div className="package-card">
-      <p className="package-label">ESSENTIAL</p>
-      <h3>Basic Package</h3>
-      <p className="package-description">
-        Perfect for small celebrations and intimate events.
-      </p>
+            <ul>
+              <li><CheckCircle2 size={18} /> Photography coverage</li>
+              <li><CheckCircle2 size={18} /> Edited photographs</li>
+              <li><CheckCircle2 size={18} /> Digital photo delivery</li>
+            </ul>
 
-      <ul>
-        <li><CheckCircle2 size={18} /> Photography coverage</li>
-        <li><CheckCircle2 size={18} /> Edited photographs</li>
-        <li><CheckCircle2 size={18} /> Digital photo delivery</li>
-      </ul>
+            <a href="#contact" className="package-btn">
+              Get a Quote <ArrowRight size={17} />
+            </a>
+          </div>
 
-      <a href="#contact" className="package-btn">
-        Get a Quote <ArrowRight size={17} />
-      </a>
-    </div>
+          <div className="package-card featured-package">
+            <p className="package-label">MOST POPULAR</p>
+            <h3>Premium Package</h3>
+            <p className="package-description">
+              A complete experience for your unforgettable celebrations.
+            </p>
 
-    <div className="package-card featured-package">
-      <p className="package-label">MOST POPULAR</p>
-      <h3>Premium Package</h3>
-      <p className="package-description">
-        A complete experience for your unforgettable celebrations.
-      </p>
+            <ul>
+              <li><CheckCircle2 size={18} /> Photography coverage</li>
+              <li><CheckCircle2 size={18} /> Cinematic video</li>
+              <li><CheckCircle2 size={18} /> Professional editing</li>
+              <li><CheckCircle2 size={18} /> Digital photo delivery</li>
+            </ul>
 
-      <ul>
-        <li><CheckCircle2 size={18} /> Photography coverage</li>
-        <li><CheckCircle2 size={18} /> Cinematic video</li>
-        <li><CheckCircle2 size={18} /> Professional editing</li>
-        <li><CheckCircle2 size={18} /> Digital photo delivery</li>
-      </ul>
+            <a href="#contact" className="package-btn">
+              Get a Quote <ArrowRight size={17} />
+            </a>
+          </div>
 
-      <a href="#contact" className="package-btn">
-        Get a Quote <ArrowRight size={17} />
-      </a>
-    </div>
+          <div className="package-card">
+            <p className="package-label">LUXURY</p>
+            <h3>Luxury Package</h3>
+            <p className="package-description">
+              A premium memory-making experience for grand celebrations.
+            </p>
 
-    <div className="package-card">
-      <p className="package-label">LUXURY</p>
-      <h3>Luxury Package</h3>
-      <p className="package-description">
-        A premium memory-making experience for grand celebrations.
-      </p>
+            <ul>
+              <li><CheckCircle2 size={18} /> Photography coverage</li>
+              <li><CheckCircle2 size={18} /> Cinematic video</li>
+              <li><CheckCircle2 size={18} /> Drone coverage</li>
+              <li><CheckCircle2 size={18} /> Premium album option</li>
+              <li><CheckCircle2 size={18} /> Professional editing</li>
+            </ul>
 
-      <ul>
-        <li><CheckCircle2 size={18} /> Photography coverage</li>
-        <li><CheckCircle2 size={18} /> Cinematic video</li>
-        <li><CheckCircle2 size={18} /> Drone coverage</li>
-        <li><CheckCircle2 size={18} /> Premium album option</li>
-        <li><CheckCircle2 size={18} /> Professional editing</li>
-      </ul>
-
-      <a href="#contact" className="package-btn">
-        Get a Quote <ArrowRight size={17} />
-      </a>
-    </div>
-  </div>
-</section>
-
+            <a href="#contact" className="package-btn">
+              Get a Quote <ArrowRight size={17} />
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* GALLERY */}
       <section className="gallery section-padding" id="gallery">
@@ -284,8 +348,20 @@ Please share more details.
 
         <div className="gallery-grid">
           {galleryImages.map((item, index) => (
-            <div className="gallery-card" key={index}>
-              <img src={item.image} alt={item.title} loading="lazy" />
+            <div
+              className="gallery-card"
+              key={item.image}
+              onClick={() => {
+                setIsSlideshow(false);
+                setSelectedImage(item);
+              }}
+              style={{ cursor: "pointer" }}
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                loading={index < 3 ? "eager" : "lazy"}
+              />
 
               <div className="gallery-overlay">
                 <h3>{item.title}</h3>
@@ -295,66 +371,148 @@ Please share more details.
         </div>
       </section>
 
+      {/* SINGLE LIGHTBOX */}
+      {selectedImage && (
+        <div
+          className="lightbox"
+          onClick={() => {
+            setIsSlideshow(false);
+            setSelectedImage(null);
+          }}
+        >
+          {/* CLOSE BUTTON */}
+          <button
+            className="lightbox-close"
+            onClick={(event) => {
+              event.stopPropagation();
+              setIsSlideshow(false);
+              setSelectedImage(null);
+            }}
+            aria-label="Close image"
+          >
+            ×
+          </button>
 
-{/* CUSTOMER TESTIMONIALS */}
-<section className="testimonials section-padding" id="testimonials">
-  <div className="section-heading">
-    <p className="eyebrow">CUSTOMER EXPERIENCES</p>
-    <h2>Words That Matter</h2>
-    <p>
-      Every beautiful memory begins with trust.
-      Here's what our customers have to say.
-    </p>
-  </div>
+          {/* PREVIOUS BUTTON */}
+          <button
+            className="lightbox-nav lightbox-prev"
+            onClick={(event) => {
+              event.stopPropagation();
 
-  <div className="testimonial-grid">
-    <div className="testimonial-card">
-      <div className="testimonial-stars">★★★★★</div>
-      <p className="testimonial-review">
-        Add your first customer's genuine feedback about
-        their experience with Sai Studio here.
-      </p>
-      <div className="testimonial-author">
-        <div className="testimonial-avatar">C1</div>
-        <div>
-          <h3>Customer Name</h3>
-          <span>Wedding Photography</span>
+              const index = galleryImages.findIndex(
+                (item) => item.image === selectedImage.image
+              );
+
+              setSelectedImage(
+                galleryImages[
+                  (index - 1 + galleryImages.length) % galleryImages.length
+                ]
+              );
+            }}
+            aria-label="Previous image"
+          >
+            ❮
+          </button>
+
+          {/* SELECTED PHOTO */}
+          <img
+            src={selectedImage.image}
+            alt={selectedImage.title}
+            onClick={(event) => event.stopPropagation()}
+          />
+
+          {/* NEXT BUTTON */}
+          <button
+            className="lightbox-nav lightbox-next"
+            onClick={(event) => {
+              event.stopPropagation();
+
+              const index = galleryImages.findIndex(
+                (item) => item.image === selectedImage.image
+              );
+
+              setSelectedImage(
+                galleryImages[(index + 1) % galleryImages.length]
+              );
+            }}
+            aria-label="Next image"
+          >
+            ❯
+          </button>
+
+          {/* SLIDESHOW BUTTON */}
+          <button
+            className="slideshow-btn"
+            onClick={(event) => {
+              event.stopPropagation();
+              setIsSlideshow((value) => !value);
+            }}
+          >
+            {isSlideshow ? "Pause Slideshow" : "Start Slideshow"}
+          </button>
+
+          <h3>{selectedImage.title}</h3>
         </div>
-      </div>
-    </div>
+      )}
 
-    <div className="testimonial-card">
-      <div className="testimonial-stars">★★★★★</div>
-      <p className="testimonial-review">
-        Add genuine feedback about the photography,
-        service and memorable moments captured.
-      </p>
-      <div className="testimonial-author">
-        <div className="testimonial-avatar">C2</div>
-        <div>
-          <h3>Customer Name</h3>
-          <span>Pre-Wedding Shoot</span>
+      {/* CUSTOMER TESTIMONIALS */}
+      <section className="testimonials section-padding" id="testimonials">
+        <div className="section-heading">
+          <p className="eyebrow">CUSTOMER EXPERIENCES</p>
+          <h2>Words That Matter</h2>
+          <p>
+            Every beautiful memory begins with trust.
+            Here's what our customers have to say.
+          </p>
         </div>
-      </div>
-    </div>
 
-    <div className="testimonial-card">
-      <div className="testimonial-stars">★★★★★</div>
-      <p className="testimonial-review">
-        Add a real customer review describing their
-        experience with Sai Studio.
-      </p>
-      <div className="testimonial-author">
-        <div className="testimonial-avatar">C3</div>
-        <div>
-          <h3>Customer Name</h3>
-          <span>Event Photography</span>
+        <div className="testimonial-grid">
+          <div className="testimonial-card">
+            <div className="testimonial-stars">★★★★★</div>
+            <p className="testimonial-review">
+              Add your first customer's genuine feedback about
+              their experience with Sai Studio here.
+            </p>
+            <div className="testimonial-author">
+              <div className="testimonial-avatar">C1</div>
+              <div>
+                <h3>Customer Name</h3>
+                <span>Wedding Photography</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="testimonial-card">
+            <div className="testimonial-stars">★★★★★</div>
+            <p className="testimonial-review">
+              Add genuine feedback about the photography,
+              service and memorable moments captured.
+            </p>
+            <div className="testimonial-author">
+              <div className="testimonial-avatar">C2</div>
+              <div>
+                <h3>Customer Name</h3>
+                <span>Pre-Wedding Shoot</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="testimonial-card">
+            <div className="testimonial-stars">★★★★★</div>
+            <p className="testimonial-review">
+              Add a real customer review describing their
+              experience with Sai Studio.
+            </p>
+            <div className="testimonial-author">
+              <div className="testimonial-avatar">C3</div>
+              <div>
+                <h3>Customer Name</h3>
+                <span>Event Photography</span>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
+      </section>
 
       {/* WHY CHOOSE US */}
       <section className="why-us section-padding">
@@ -397,60 +555,58 @@ Please share more details.
         </div>
       </section>
 
+      {/* FAQ SECTION */}
+      <section className="faq-section section-padding" id="faq">
+        <div className="section-heading">
+          <p className="eyebrow">GOT QUESTIONS?</p>
+          <h2>Frequently Asked Questions</h2>
+          <p>
+            Here are some answers to help you plan your special moments.
+          </p>
+        </div>
 
-{/* FAQ SECTION */}
-<section className="faq-section section-padding" id="faq">
-  <div className="section-heading">
-    <p className="eyebrow">GOT QUESTIONS?</p>
-    <h2>Frequently Asked Questions</h2>
-    <p>
-      Here are some answers to help you plan your special moments.
-    </p>
-  </div>
+        <div className="faq-container">
+          <details className="faq-item">
+            <summary>How can I book Sai Studio?</summary>
+            <p>
+              You can submit the booking enquiry form on our website.
+              We will contact you through WhatsApp.
+            </p>
+          </details>
 
-  <div className="faq-container">
-    <details className="faq-item">
-      <summary>How can I book Sai Studio?</summary>
-      <p>
-        You can submit the booking enquiry form on our website.
-        We will contact you through WhatsApp.
-      </p>
-    </details>
+          <details className="faq-item">
+            <summary>How much do your photography packages cost?</summary>
+            <p>
+              Pricing depends on the event, location and services required.
+              Contact us for a customised quotation.
+            </p>
+          </details>
 
-    <details className="faq-item">
-      <summary>How much do your photography packages cost?</summary>
-      <p>
-        Pricing depends on the event, location and services required.
-        Contact us for a customised quotation.
-      </p>
-    </details>
+          <details className="faq-item">
+            <summary>Do you provide wedding and pre-wedding photography?</summary>
+            <p>
+              Yes. We offer wedding photography and pre-wedding
+              photography services.
+            </p>
+          </details>
 
-    <details className="faq-item">
-      <summary>Do you provide wedding and pre-wedding photography?</summary>
-      <p>
-        Yes. We offer wedding photography and pre-wedding
-        photography services.
-      </p>
-    </details>
+          <details className="faq-item">
+            <summary>Do you provide cinematic video and drone services?</summary>
+            <p>
+              Yes. Cinematic films and drone photography can be
+              discussed when selecting your package.
+            </p>
+          </details>
 
-    <details className="faq-item">
-      <summary>Do you provide cinematic video and drone services?</summary>
-      <p>
-        Yes. Cinematic films and drone photography can be
-        discussed when selecting your package.
-      </p>
-    </details>
-
-    <details className="faq-item">
-      <summary>How can I receive my photographs?</summary>
-      <p>
-        Digital photo delivery can be arranged. Please contact
-        us to discuss delivery details and timelines.
-      </p>
-    </details>
-  </div>
-</section>
-
+          <details className="faq-item">
+            <summary>How can I receive my photographs?</summary>
+            <p>
+              Digital photo delivery can be arranged. Please contact
+              us to discuss delivery details and timelines.
+            </p>
+          </details>
+        </div>
+      </section>
 
       {/* CONTACT AND BOOKING FORM */}
       <section className="contact section-padding" id="contact">
@@ -545,67 +701,63 @@ Please share more details.
         </div>
       </section>
 
+      {/* GOOGLE MAP LOCATION */}
+      <section className="map-section section-padding" id="location">
+        <div className="section-heading">
+          <p className="eyebrow">COME VISIT US</p>
+          <h2>Find Our Studio</h2>
+          <p>
+            Visit Sai Studio in Uthangarai, Krishnagiri, Tamil Nadu.
+          </p>
+        </div>
 
-{/* GOOGLE MAP LOCATION */}
-<section className="map-section section-padding" id="location">
-  <div className="section-heading">
-    <p className="eyebrow">COME VISIT US</p>
-    <h2>Find Our Studio</h2>
-    <p>
-      Visit Sai Studio in Uthangarai, Krishnagiri, Tamil Nadu.
-    </p>
-  </div>
+        <div className="map-container">
+          <iframe
+            title="Sai Studio location in Uthangarai"
+            src="https://www.google.com/maps?q=Uthangarai,+Krishnagiri,+Tamil+Nadu&output=embed"
+            width="100%"
+            height="400"
+            style={{ border: 0 }}
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
 
-  <div className="map-container">
-    <iframe
-      title="Sai Studio location in Uthangarai"
-      src="https://www.google.com/maps?q=Uthangarai,+Krishnagiri,+Tamil+Nadu&output=embed"
-      width="100%"
-      height="400"
-      style={{ border: 0 }}
-      loading="lazy"
-      allowFullScreen
-      referrerPolicy="no-referrer-when-downgrade"
-    />
-  </div>
+        <a
+          className="map-link"
+          href="https://www.google.com/maps/search/?api=1&query=Uthangarai%2C+Krishnagiri%2C+Tamil+Nadu"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Get Directions <ArrowRight size={17} />
+        </a>
+      </section>
 
-  <a
-    className="map-link"
-    href="https://www.google.com/maps/search/?api=1&query=Uthangarai%2C+Krishnagiri%2C+Tamil+Nadu"
-    target="_blank"
-    rel="noreferrer"
-  >
-    Get Directions <ArrowRight size={17} />
-  </a>
-</section>
+      {/* INSTAGRAM SECTION */}
+      <section className="instagram-section section-padding" id="instagram">
+        <div className="instagram-content">
+          <p className="eyebrow">FOLLOW OUR JOURNEY</p>
 
+          <h2>Find Us On Instagram</h2>
 
+          <p>
+            Follow Sai Studio for beautiful wedding photographs,
+            cinematic films and unforgettable memories.
+          </p>
 
-{/* INSTAGRAM SECTION */}
-<section className="instagram-section section-padding" id="instagram">
-  <div className="instagram-content">
-    <p className="eyebrow">FOLLOW OUR JOURNEY</p>
-
-    <h2>Find Us On Instagram</h2>
-
-    <p>
-      Follow Sai Studio for beautiful wedding photographs,
-      cinematic films and unforgettable memories.
-    </p>
-
-    <a
-      href="https://www.instagram.com/sai_studios_utg/"
-      target="_blank"
-      rel="noreferrer"
-      className="instagram-btn"
-    >
-      <Camera size={20} />
-      Follow Sai Studio
-      <ArrowRight size={18} />
-    </a>
-  </div>
-</section>
-
+          <a
+            href="https://www.instagram.com/sai_studios_utg/"
+            target="_blank"
+            rel="noreferrer"
+            className="instagram-btn"
+          >
+            <Camera size={20} />
+            Follow Sai Studio
+            <ArrowRight size={18} />
+          </a>
+        </div>
+      </section>
 
       {/* FOOTER */}
       <footer className="footer">
@@ -620,6 +772,18 @@ Please share more details.
 
         <p>© {new Date().getFullYear()} Sai Studio. All rights reserved.</p>
       </footer>
+
+      {/* FLOATING WHATSAPP BUTTON */}
+      <a
+        href={`https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}`}
+        className="whatsapp-float"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Sai Studio on WhatsApp"
+      >
+        <MessageCircle size={28} />
+      </a>
+
     </div>
   );
 }
