@@ -208,10 +208,13 @@ Please share more details.
           </p>
 
           <h1>
-            Every Frame
-            <br />
-            <span>Tells A Story.</span>
-          </h1>
+  Wedding & Event
+  <br />
+  <span>Photography in Uthangarai.</span>
+</h1>
+
+          
+
 
           <p className="hero-description">
             Capturing your beautiful moments and turning them into
