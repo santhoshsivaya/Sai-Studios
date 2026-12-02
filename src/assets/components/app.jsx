@@ -13,7 +13,7 @@ import {
   MessageCircle
 } from "lucide-react";
 
-const WHATSAPP_NUMBER = "+919791281222";
+const WHATSAPP_NUMBER = "919791281222";
 
 const services = [
   {
@@ -44,75 +44,72 @@ const services = [
 
 const galleryImages = [
   {
-    image: "/images/wedding.png",
+    image: "/images/wedding.webp",
     title: "Wedding Moments",
   },
   {
-    image: "/images/wedding2.png",
+    image: "/images/wedding2.webp",
     title: "Beautiful Memories",
   },
   {
-    image: "/images/prewedding.png",
-    title: "Pre-Wedding Shoots",
+    image: "/images/prewedding.webp",
+    title: "Pre-Wedding",
   },
   {
-    image: "/images/birthday.png",
-    title: "Special Celebrations",
+    image: "/images/birthday.webp",
+    title: "Birthday Photography",
   },
   {
-    image: "/images/candid.png",
+    image: "/images/candid.webp",
     title: "Candid Photography",
   },
   {
-    image: "/images/drone.png",
+    image: "/images/drone.webp",
     title: "Drone Photography",
   },
 ];
+
 
 function App() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [isSlideshow, setIsSlideshow] = useState(false);
 
+
   // CLOSE LIGHTBOX WITH ESCAPE KEY
-  
+  useEffect(() => {
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setSelectedImage(null);
+        setIsSlideshow(false);
+      }
 
+      if (!selectedImage) return;
 
-useEffect(() => {
-  function handleKeyDown(event) {
-    if (!selectedImage) return;
-
-    const currentIndex = galleryImages.findIndex(
-      (item) => item.image === selectedImage.image
-    );
-
-    if (event.key === "Escape") {
-      setIsSlideshow(false);
-      setSelectedImage(null);
-    }
-
-    if (event.key === "ArrowRight") {
-      setSelectedImage(
-        galleryImages[(currentIndex + 1) % galleryImages.length]
+      const index = galleryImages.findIndex(
+        (item) => item.image === selectedImage.image
       );
+
+      if (event.key === "ArrowRight") {
+        setSelectedImage(
+          galleryImages[(index + 1) % galleryImages.length]
+        );
+      }
+
+      if (event.key === "ArrowLeft") {
+        setSelectedImage(
+          galleryImages[
+            (index - 1 + galleryImages.length) % galleryImages.length
+          ]
+        );
+      }
     }
 
-    if (event.key === "ArrowLeft") {
-      setSelectedImage(
-        galleryImages[
-          (currentIndex - 1 + galleryImages.length) %
-          galleryImages.length
-        ]
-      );
-    }
-  }
+    window.addEventListener("keydown", handleKeyDown);
 
-  window.addEventListener("keydown", handleKeyDown);
-
-  return () => {
-    window.removeEventListener("keydown", handleKeyDown);
-  };
-}, [selectedImage]);
-
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedImage]);
 
   // AUTOMATIC SLIDESHOW
   useEffect(() => {
@@ -136,44 +133,68 @@ useEffect(() => {
   }, [isSlideshow, selectedImage]);
 
   // WHATSAPP BOOKING FORM
-  function handleBooking(event) {
-    event.preventDefault();
+  
 
-    if (!WHATSAPP_NUMBER || WHATSAPP_NUMBER.length !== 12) {
-      alert("Please check the WhatsApp number in app.jsx.");
-      return;
-    }
+function handleBooking(event) {
+  event.preventDefault();
 
-    const form = event.currentTarget;
-    const data = new FormData(form);
+  const form = event.currentTarget;
+  const data = new FormData(form);
 
-    const name = data.get("name");
-    const phone = data.get("phone");
-    const service = data.get("service");
-    const date = data.get("date");
-    const message = data.get("message");
+  const name = data.get("name")?.trim();
+  const phone = data.get("phone")?.trim();
+  const service = data.get("service");
+  const packageName = data.get("package");
+  const date = data.get("date");
+  const location = data.get("location")?.trim();
+  const message = data.get("message")?.trim();
 
-    const bookingMessage = `
+  const whatsappDigits = WHATSAPP_NUMBER.replace(/\D/g, "");
+
+  if (whatsappDigits.length < 10 || whatsappDigits.length > 15) {
+    alert("Please check the WhatsApp number.");
+    return;
+  }
+
+  if (!name || !phone || !service || !packageName || !date || !location) {
+    alert("Please complete all required fields.");
+    return;
+  }
+
+  const phoneDigits = phone.replace(/\D/g, "");
+
+  if (phoneDigits.length !== 10) {
+    alert("Please enter a valid 10-digit mobile number.");
+    return;
+  }
+
+  const bookingMessage = `
 Hello Sai Studio!
 
-I want to enquire about a booking.
+New Photography Booking Enquiry
 
 Name: ${name}
 Phone: ${phone}
 Service: ${service}
+Package: ${packageName}
 Event Date: ${date}
-Message: ${message || "No additional message"}
+Event Location: ${location}
 
-Please share more details.
-    `;
+Additional Details:
+${message || "No additional message"}
 
-    const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent(
-      bookingMessage
-    )}`;
+Please share your availability and pricing.
+  `;
 
-    window.open(whatsappURL, "_blank");
-    form.reset();
-  }
+  const whatsappURL =
+    `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(bookingMessage)}`;
+
+  window.open(whatsappURL, "_blank");
+}
+
+
+
+
 
   return (
     <div className="website">
@@ -351,23 +372,37 @@ Please share more details.
 
         <div className="gallery-grid">
           {galleryImages.map((item, index) => (
+            
+
             <div
-              className="gallery-card"
-              key={item.image}
-              onClick={() => {
-                setIsSlideshow(false);
-                setSelectedImage(item);
-              }}
-              style={{ cursor: "pointer" }}
-            >
-             <img
+  className="gallery-card"
+  key={item.image}
+  role="button"
+  tabIndex={0}
+  aria-label={`View ${item.title}`}
+  onClick={() => {
+    setIsSlideshow(false);
+    setSelectedImage(item);
+  }}
+  onKeyDown={(e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setIsSlideshow(false);
+      setSelectedImage(item);
+    }
+  }}
+  style={{ cursor: "pointer" }}
+>
+
+            <img
   src={item.image}
   alt={item.title}
-  loading={index < 3 ? "eager" : "lazy"}
+  loading={index < 2 ? "eager" : "lazy"}
   decoding="async"
   width="600"
   height="400"
 />
+
 
               <div className="gallery-overlay">
                 <h3>{item.title}</h3>
@@ -645,22 +680,41 @@ Please share more details.
               />
             </div>
 
-            <select name="service" required defaultValue="">
-              <option value="" disabled>
-                Select Photography Service
-              </option>
-              <option value="Wedding Photography">
-                Wedding Photography
-              </option>
-              <option value="Cinematic Films">Cinematic Films</option>
-              <option value="Pre-Wedding Shoots">
-                Pre-Wedding Shoots
-              </option>
-              <option value="Drone Photography">
-                Drone Photography
-              </option>
-              <option value="Other Events">Other Events</option>
-            </select>
+         
+
+
+<label htmlFor="booking-service">Photography Service</label>
+<select
+  id="booking-service"
+  name="service"
+  required
+  defaultValue=""
+>
+  <option value="" disabled>
+    Select Photography Service
+  </option>
+  <option value="Wedding Photography">Wedding Photography</option>
+  <option value="Cinematic Films">Cinematic Films</option>
+  <option value="Pre-Wedding Shoots">Pre-Wedding Shoots</option>
+  <option value="Drone Photography">Drone Photography</option>
+  <option value="Other Events">Other Events</option>
+</select>
+
+<label htmlFor="booking-package">Choose Package</label>
+<select
+  id="booking-package"
+  name="package"
+  required
+  defaultValue=""
+>
+  <option value="" disabled>
+    Select Your Package
+  </option>
+  <option value="Basic Package">Basic Package</option>
+  <option value="Premium Package">Premium Package</option>
+  <option value="Luxury Package">Luxury Package</option>
+  <option value="Custom Package">Custom Package</option>
+</select>
 
             <label htmlFor="booking-date">
               Preferred Event Date
@@ -672,6 +726,13 @@ Please share more details.
               name="date"
               required
             />
+
+            <input
+  type="text"
+  name="location"
+  placeholder="Event Location / Venue"
+  required
+/>
 
             <textarea
               name="message"
