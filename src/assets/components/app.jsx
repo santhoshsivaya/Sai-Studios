@@ -19,7 +19,7 @@ const WHATSAPP_NUMBER = "919791281222";
 const services = [
   {
     number: "01",
-    title: "Wedding Photography",
+    title: " Photography",
     description:
       "Beautifully capturing every emotion, smile and special moment of your wedding day.",
   },
@@ -44,38 +44,20 @@ const services = [
 ];
 
 const galleryImages = [
-  {
-    image: "/images/wedding.webp",
-    title: "Wedding Moments",
-  },
-  {
-    image: "/images/wedding2.webp",
-    title: "Beautiful Memories",
-  },
-  {
-    image: "/images/prewedding.webp",
-    title: "Pre-Wedding",
-  },
-  {
-    image: "/images/birthday.webp",
-    title: "Birthday Photography",
-  },
-  {
-    image: "/images/candid.webp",
-    title: "Candid Photography",
-  },
-  {
-    image: "/images/drone.webp",
-    title: "Drone Photography",
-  },
+  { image: "/images/wedding.webp", title: "Wedding Moments", category: "Wedding" },
+  { image: "/images/wedding2.webp", title: "Beautiful Memories", category: "Wedding" },
+  { image: "/images/prewedding.webp", title: "Pre-Wedding", category: "Pre-Wedding" },
+  { image: "/images/birthday.webp", title: "Birthday Photography", category: "Birthday" },
+  { image: "/images/candid.webp", title: "Candid Photography", category: "Candid" },
+  { image: "/images/drone.webp", title: "Drone Photography", category: "Drone" },
 ];
-
 
 function App() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [isSlideshow, setIsSlideshow] = useState(false);
 
   const [isLoading, setIsLoading] = useState(true);
+  const [activeCategory, setActiveCategory] = useState("All");
 
 useEffect(() => {
   const timer = setTimeout(() => {
@@ -145,9 +127,9 @@ useEffect(() => {
 
   // WHATSAPP BOOKING FORM
   
+          
 
 function handleBooking(event) {
-  console.log("BOOKING FUNCTION STARTED");
   event.preventDefault();
 
   const form = event.currentTarget;
@@ -159,17 +141,13 @@ function handleBooking(event) {
   const packageName = data.get("package");
   const date = data.get("date");
   const location = data.get("location")?.trim();
+  const guests = data.get("guests");
   const message = data.get("message")?.trim();
 
-const whatsappDigits = "919791281222";
-  console.log("WhatsApp digits:", whatsappDigits);
+  const whatsappDigits = "919791281222";
 
-  if (whatsappDigits.length < 10 || whatsappDigits.length > 15) {
-    alert("Please check the WhatsApp number.");
-    return;
-  }
-
-  if (!name || !phone || !service || !packageName || !date || !location) {
+  if (!name || !phone || !service || !packageName ||
+      !date || !location || !guests) {
     alert("Please complete all required fields.");
     return;
   }
@@ -192,6 +170,7 @@ Service: ${service}
 Package: ${packageName}
 Event Date: ${date}
 Event Location: ${location}
+Number of Guests: ${guests}
 
 Additional Details:
 ${message || "No additional message"}
@@ -203,26 +182,28 @@ Please share your availability and pricing.
     `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(bookingMessage)}`;
 
   alert("Your booking enquiry is ready! WhatsApp will open now.");
-window.open(whatsappURL, "_blank");
+  window.open(whatsappURL, "_blank");
+
 }
 
 
+return (
+  <div className="website">
 
+    {isLoading && (
+      <div className="loader-screen">
+        <div className="loader-ring"></div>
+        <h2>SAI STUDIO</h2>
+        <p>Capturing Beautiful Moments</p>
+      </div>
+    )}
 
-
-  return (
-    <div className="website">
-
-      {isLoading && (
-  <div className="loader-screen">
-    <div className="loader-ring"></div>
-    <h2>SAI STUDIO</h2>
-    <p>Capturing Beautiful Moments</p>
-  </div>
-)}
 
       {/* NAVBAR */}
       <Navbar />
+
+
+      
 
       {/* HERO */}
       <section className="hero" id="home">
@@ -373,9 +354,26 @@ window.open(whatsappURL, "_blank");
           </p>
         </div>
 
+
+        <div className="gallery-filters">
+  {["All", "Wedding", "Pre-Wedding", "Birthday", "Candid", "Drone"].map((category) => (
+    <button
+      key={category}
+      className={activeCategory === category ? "active" : ""}
+      onClick={() => setActiveCategory(category)}
+    >
+      {category}
+    </button>
+  ))}
+</div>
+
+
+
+
         <div className="gallery-grid">
-          {galleryImages.map((item, index) => (
-            
+            {galleryImages
+  .filter(item => activeCategory === "All" || item.category === activeCategory)
+  .map((item, index) => (
 
             <div
   className="gallery-card"
@@ -725,6 +723,15 @@ window.open(whatsappURL, "_blank");
     placeholder="Event Location / Venue"
     required
   />
+
+  <select name="guests" defaultValue="" required>
+  <option value="" disabled>Select Number of Guests</option>
+  <option value="Below 100">Below 100</option>
+  <option value="100–300">100–300</option>
+  <option value="300–500">300–500</option>
+  <option value="500–1000">500–1000</option>
+  <option value="Above 1000">Above 1000</option>
+</select>
 
   <textarea
     name="message"
