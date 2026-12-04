@@ -1,6 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
-
 :root {
   --bg: #10100f;
   --bg-light: #191917;
@@ -1589,4 +1587,383 @@ textarea:focus-visible {
     padding: 8px 15px;
     font-size: 12px;
   }
+}
+
+/* =========================
+   FAQ SECTION
+========================= */
+
+.faq-section {
+  padding: 100px 8%;
+  background: #10100f;
+}
+
+.faq-section .section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.faq-section .section-heading span {
+  color: #c9a96e;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.faq-section .section-heading h2 {
+  color: #f5f0e8;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 15px 0;
+}
+
+.faq-section .section-heading p {
+  color: #aaa;
+}
+
+.faq-container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.faq-container details {
+  border-bottom: 1px solid rgba(201, 169, 110, 0.25);
+  padding: 22px 5px;
+}
+
+.faq-container summary {
+  color: #f5f0e8;
+  font-size: 17px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.faq-container summary::after {
+  content: "+";
+  color: #c9a96e;
+  font-size: 25px;
+}
+
+.faq-container details[open] summary::after {
+  content: "−";
+}
+
+.faq-container details p {
+  color: #aaa;
+  line-height: 1.8;
+  margin-top: 18px;
+  padding-right: 30px;
+}
+
+@media (max-width: 600px) {
+  .faq-section {
+    padding: 70px 6%;
+  }
+
+  .faq-container summary {
+    font-size: 15px;
+  }
+}
+
+
+/* BACK TO TOP BUTTON */
+
+.back-to-top {
+  position: fixed;
+  right: 25px;
+  bottom: 30px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #c9a96e;
+  border-radius: 50%;
+  background: #c9a96e;
+  color: #10100f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.back-to-top:hover {
+  background: #10100f;
+  color: #c9a96e;
+  transform: translateY(-5px);
+}
+
+@media (max-width: 600px) {
+  .back-to-top {
+    right: 15px;
+    bottom: 20px;
+    width: 43px;
+    height: 43px;
+  }
+}
+
+/* FLOATING INSTAGRAM BUTTON */
+
+.floating-instagram {
+  position: fixed;
+  left: 25px;
+  bottom: 30px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #c9a96e;
+  color: #10100f;
+  border: 1px solid #c9a96e;
+  border-radius: 50%;
+  font-size: 23px;
+  text-decoration: none;
+  z-index: 9998;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.floating-instagram:hover {
+  background: #10100f;
+  color: #c9a96e;
+  transform: translateY(-5px);
+}
+
+@media (max-width: 600px) {
+  .floating-instagram {
+    left: 15px;
+    bottom: 20px;
+    width: 45px;
+    height: 45px;
+  }
+}
+
+/* WHY CHOOSE SAI STUDIO */
+
+.why-us-section {
+  padding: 100px 8%;
+  background: #191917;
+}
+
+.why-us-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.why-us-heading span {
+  color: #c9a96e;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.why-us-heading h2 {
+  color: #f5f0e8;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 5vw, 50px);
+  margin: 15px 0;
+}
+
+.why-us-heading p {
+  color: #aaa;
+  line-height: 1.7;
+}
+
+.why-us-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.why-us-card {
+  padding: 35px;
+  background: #20201d;
+  border: 1px solid rgba(201, 169, 110, 0.18);
+  transition: all 0.35s ease;
+}
+
+.why-us-card:hover {
+  transform: translateY(-7px);
+  border-color: #c9a96e;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.why-us-card span {
+  color: #c9a96e;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+.why-us-card h3 {
+  color: #f5f0e8;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  margin: 18px 0 12px;
+}
+
+.why-us-card p {
+  color: #aaa;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+@media (max-width: 650px) {
+  .why-us-section {
+    padding: 70px 6%;
+  }
+
+  .why-us-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .why-us-card {
+    padding: 28px;
+  }
+}
+
+/* TESTIMONIALS SECTION */
+
+.testimonials-section {
+  padding: 100px 8%;
+  background: #10100f;
+}
+
+.testimonials-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.testimonials-heading span {
+  color: #c9a96e;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.testimonials-heading h2 {
+  color: #f5f0e8;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 5vw, 50px);
+  margin: 15px 0;
+}
+
+.testimonials-heading p {
+  color: #aaa;
+  line-height: 1.7;
+}
+
+.testimonials-grid {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.testimonial-card {
+  padding: 35px;
+  background: #20201d;
+  border: 1px solid rgba(201, 169, 110, 0.2);
+  transition: all 0.35s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-7px);
+  border-color: #c9a96e;
+}
+
+.testimonial-stars {
+  color: #c9a96e;
+  font-size: 19px;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.testimonial-card p {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.9;
+  min-height: 110px;
+}
+
+.testimonial-card h3 {
+  color: #f5f0e8;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  margin: 20px 0 5px;
+}
+
+.testimonial-card span {
+  color: #c9a96e;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 850px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .testimonials-section {
+    padding: 70px 6%;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-card {
+    padding: 28px;
+  }
+}
+
+/* SMOOTH SCROLLING */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+/* Better section navigation */
+
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+/* Respect users who prefer reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* CONTACT DETAILS LINKS */
+
+.contact-details a {
+  color: #f5f0e8;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-details a:hover {
+  color: #c9a96e;
+}
+
+.contact-details > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-details svg {
+  color: #c9a96e;
+  flex-shrink: 0;
 }

@@ -10,14 +10,19 @@ export default function Navbar() {
     ["Services", "#services"],
     ["Packages", "#packages"],
     ["Gallery", "#gallery"],
-    ["Reviews", "#testimonials"],
+    ["Why Us", "#why-us"],
+    ["Testimonials", "#testimonials"],
     ["FAQ", "#faq"],
     ["Contact", "#contact"],
   ];
 
   return (
     <nav className="navbar">
-      <a href="#home" className="logo" onClick={() => setMenuOpen(false)}>
+      <a
+        href="#home"
+        className="logo"
+        onClick={() => setMenuOpen(false)}
+      >
         <Camera size={27} />
         <span>SAI STUDIO</span>
       </a>
@@ -26,13 +31,18 @@ export default function Navbar() {
         className="mobile-menu-btn"
         onClick={() => setMenuOpen(!menuOpen)}
         aria-label="Toggle navigation"
+        aria-expanded={menuOpen}
       >
         {menuOpen ? <X size={26} /> : <Menu size={26} />}
       </button>
 
       <div className={`nav-links ${menuOpen ? "active" : ""}`}>
         {links.map(([label, href]) => (
-          <a key={href} href={href} onClick={() => setMenuOpen(false)}>
+          <a
+            key={href}
+            href={href}
+            onClick={() => setMenuOpen(false)}
+          >
             {label}
           </a>
         ))}

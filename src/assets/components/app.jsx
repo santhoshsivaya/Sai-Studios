@@ -11,7 +11,8 @@ import {
   Mail,
   Heart,
   CheckCircle2,
-  MessageCircle
+  MessageCircle,
+  ChevronUp
 } from "lucide-react";
 
 const WHATSAPP_NUMBER = "919791281222";
@@ -58,6 +59,27 @@ function App() {
 
   const [isLoading, setIsLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState("All");
+
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+useEffect(() => {
+  const handleScroll = () => {
+    setShowBackToTop(window.scrollY > 400);
+  };
+
+  window.addEventListener("scroll", handleScroll);
+
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+  };
+}, []);
+
+const scrollToTop = () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+};
 
 useEffect(() => {
   const timer = setTimeout(() => {
@@ -395,17 +417,15 @@ return (
   style={{ cursor: "pointer" }}
 >
 
-            <img
-  src={item.image}
+
+        <img
+          src={item.image}
   alt={item.title}
   loading="lazy"
   decoding="async"
-  width="600"
-  height="400"
 />
 
-
-              <div className="gallery-overlay">
+         <div className="gallery-overlay">
                 <h3>{item.title}</h3>
               </div>
             </div>
@@ -597,6 +617,101 @@ return (
         </div>
       </section>
 
+      {/* TESTIMONIALS SECTION */}
+<section className="testimonials-section" id="testimonials">
+
+  <div className="testimonials-heading">
+    <span>CLIENT EXPERIENCES</span>
+    <h2>Words That Matter</h2>
+    <p>Every memory we capture is special to us.</p>
+  </div>
+
+  <div className="testimonials-grid">
+
+    <div className="testimonial-card">
+      <div className="testimonial-stars">★★★★★</div>
+      <p>
+        "The photographs captured our special moments beautifully.
+        We loved the creativity and attention to detail."
+      </p>
+      <h3>Happy Client</h3>
+      <span>Wedding Photography</span>
+    </div>
+
+    <div className="testimonial-card">
+      <div className="testimonial-stars">★★★★★</div>
+      <p>
+        "A wonderful photography experience. The pictures helped
+        us preserve beautiful memories of our celebration."
+      </p>
+      <h3>Happy Client</h3>
+      <span>Event Photography</span>
+    </div>
+
+    <div className="testimonial-card">
+      <div className="testimonial-stars">★★★★★</div>
+      <p>
+        "Professional service and beautiful photography.
+        We are happy with the memories captured."
+      </p>
+      <h3>Happy Client</h3>
+      <span>Portrait Photography</span>
+    </div>
+
+  </div>
+</section>
+
+      {/* WHY CHOOSE SAI STUDIO */}
+<section className="why-us-section" id="why-us">
+  <div className="why-us-heading">
+    <span>THE SAI STUDIO EXPERIENCE</span>
+    <h2>Why Choose Sai Studio?</h2>
+    <p>
+      Every special moment deserves to be remembered beautifully.
+    </p>
+  </div>
+
+  <div className="why-us-grid">
+
+    <div className="why-us-card">
+      <span>01</span>
+      <h3>Creative Photography</h3>
+      <p>
+        We focus on capturing beautiful moments with creativity
+        and attention to detail.
+      </p>
+    </div>
+
+    <div className="why-us-card">
+      <span>02</span>
+      <h3>Personal Attention</h3>
+      <p>
+        We understand your event requirements and work to capture
+        the moments that matter to you.
+      </p>
+    </div>
+
+    <div className="why-us-card">
+      <span>03</span>
+      <h3>Multiple Services</h3>
+      <p>
+        From weddings and birthdays to candid and drone photography,
+        explore our photography services.
+      </p>
+    </div>
+
+    <div className="why-us-card">
+      <span>04</span>
+      <h3>Memories That Last</h3>
+      <p>
+        Our goal is to turn your special occasions into memories
+        you can revisit for years.
+      </p>
+    </div>
+
+  </div>
+</section>
+
       {/* FAQ SECTION */}
       <section className="faq-section section-padding" id="faq">
         <div className="section-heading">
@@ -751,22 +866,49 @@ return (
             Your enquiry will open directly in WhatsApp.
           </p>
 
-          <div className="contact-details">
-            <div>
-              <MapPin size={19} />
-              Uthangarai, Krishnagiri, Tamil Nadu
-            </div>
+         <div className="contact-details">
 
-            <div>
-              <Phone size={19} />
-              Contact us for bookings
-            </div>
+  <div>
+    <MapPin size={19} />
+    <a
+  href="https://www.google.com/maps/search/?api=1&query=Sai+Studio+Uthangarai+Krishnagiri"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Uthangarai, Krishnagiri, Tamil Nadu
+</a>
+  </div>
 
-            <div>
-              <Mail size={19} />
-              Sai Studio
-            </div>
-          </div>
+  <div>
+    <Phone size={19} />
+    <a href="tel:+919791281222">
+      +91 9791281222
+    </a>
+  </div>
+
+  <div>
+    <MessageCircle size={19} />
+    <a
+      href="https://wa.me/919791281222"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Chat with us on WhatsApp
+    </a>
+  </div>
+
+  <div>
+    <Camera size={19} />
+    <a
+      href="https://www.instagram.com/sai_studios_utg/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Follow us on Instagram
+    </a>
+  </div>
+
+</div>
         </div>
       </section>
 
@@ -838,6 +980,42 @@ return (
   <ArrowUp size={22} />
 </a>
 
+     {/* FAQ SECTION */}
+<section className="faq-section" id="faq">
+  <div className="section-heading">
+    <span>HAVE QUESTIONS?</span>
+    <h2>Frequently Asked Questions</h2>
+    <p>Everything you need to know before booking with Sai Studio.</p>
+  </div>
+
+  <div className="faq-container">
+    <details>
+      <summary>How can I book Sai Studio?</summary>
+      <p>You can book through our website booking form or contact us directly on WhatsApp.</p>
+    </details>
+
+    <details>
+      <summary>What photography services do you offer?</summary>
+      <p>We offer wedding, pre-wedding, birthday, candid and drone photography services.</p>
+    </details>
+
+    <details>
+      <summary>Can I customize my photography package?</summary>
+      <p>Yes. Contact us with your event details and we can discuss a package that suits your requirements.</p>
+    </details>
+
+    <details>
+      <summary>When will I receive my photographs?</summary>
+      <p>Delivery time depends on the event and editing requirements. Please confirm the timeline when booking.</p>
+    </details>
+
+    <details>
+      <summary>Where is Sai Studio located?</summary>
+      <p>We are based in Uthangarai, Krishnagiri, Tamil Nadu.</p>
+    </details>
+  </div>
+</section>
+
       {/* FOOTER */}
       <footer className="footer">
         <a href="#home" className="logo">
@@ -875,6 +1053,17 @@ return (
       >
         <MessageCircle size={28} />
       </a>
+
+      {showBackToTop && (
+  <button
+    className="back-to-top"
+    onClick={scrollToTop}
+    aria-label="Back to top"
+  >
+    <ChevronUp size={22} />
+  </button>
+)}
+
 
     </div>
   );
